@@ -13,11 +13,25 @@ const Auth0ProviderWithNavigate = ({ children }: Props) => {
   const redirectUri = import.meta.env.VITE_AUTH0_CALLBACK_URL;
   const audience = import.meta.env.VITE_AUTH0_AUDIENCE;
 
+  console.log("Auth0 Config:", {
+    domain,
+    clientId,
+    redirectUri,
+    audience
+  });
+
   if (!domain || !clientId || !redirectUri || !audience) {
+    console.error("Missing Auth0 environment variables:", {
+      domain: !!domain,
+      clientId: !!clientId,
+      redirectUri: !!redirectUri,
+      audience: !!audience
+    });
     throw new Error("Unable to initialise auth!");
   }
 
   const onRedirectCallback = (appState? : AppState) => {
+    console.log("Auth0 callback triggered", { appState });
     navigate(appState?.returnTo || "/auth-callback")
   }
 
